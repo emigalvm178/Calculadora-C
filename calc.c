@@ -1,7 +1,7 @@
 #include<stdio.h>
 #include<stdlib.h>
 #include<math.h>
-//
+//Funciones empleadas
 char caracter(void);
 float innum1(void);
 float innum2(void);
@@ -10,6 +10,8 @@ float inexp(void);
 float inraiz(void);
 float proceso(char s);
 void salida(float r);
+char seleccion(void);
+void end(void);
 //
 int main(void){
 char c,d,o;
@@ -18,10 +20,9 @@ do{
 	c=caracter();
 	r=proceso(c);
 	salida(r);
-printf("¿Desea realizar otra operacion?: (s/n)\n");
-scanf(" %c", &o);
+	o=seleccion();
 }while(o=='s'||o=='S');
-printf("Cerrando la calculadora\n");
+	end();
 return 0;
 }
 char caracter(void){
@@ -97,6 +98,18 @@ float x;
 	scanf("%f",&x);
 return x;
 }
+
 void salida(float r){
 	printf("%.4f\n", r);
+}
+
+char seleccion(void){
+char o;
+	printf("¿Desea realizar otra operacion?: (s/n)\n");
+	scanf(" %c", &o);
+return o;
+}
+
+void end(void){
+	printf("Saliendo de la calculadora\n");
 }
